@@ -1,0 +1,119 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../menu.html";
+@source "../404.html";
+@source "../assets/js";
+
+/* Palette taken from the photos: cream walls with warm downlights, saffron/orange menu cards,
+   honey-wood tables, gold-veined marble walls, dark brown marble pillars, green "Restaurant" lettering. */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Gelasio", Georgia, serif;
+  --font-mr: "Tiro Devanagari Marathi", "Noto Serif Devanagari", serif;
+
+  --color-cream: #fdf8ee;
+  --color-sand: #f4e8d2;
+  --color-terra: #b4521f;
+  --color-terra-dark: #8a3c14;
+  --color-signred: #c0392b;
+  --color-gold: #e3a72f;
+  --color-wood: #b07a43;
+  --color-leaf: #2f6b3a;
+  --color-sage: #5f8a4a;
+  --color-ink: #2b201a;
+  --color-veg: #2e7d32;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--color-terra); outline-offset: 2px; }
+}
+
+@layer components {
+  .ic { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ic-fill { width: 1.25em; height: 1.25em; flex: none; fill: currentColor; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    height: 3rem; padding-inline: 1.25rem; border-radius: 1rem;
+    font-weight: 700; font-size: 15px; white-space: nowrap;
+    transition: transform .15s, background-color .15s, box-shadow .15s, filter .15s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--color-terra); color: var(--color-cream); box-shadow: 0 6px 18px -8px rgb(138 60 20 / .55); }
+  .btn-primary:hover { background: var(--color-terra-dark); }
+  .btn-gold { background: var(--color-gold); color: var(--color-ink); box-shadow: 0 6px 18px -8px rgb(227 167 47 / .7); }
+  .btn-gold:hover { filter: brightness(1.05); }
+  .btn-ghost { background: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 1px rgb(43 32 26 / .12); }
+  .btn-ghost:hover { background: var(--color-sand); }
+
+  .chip { display: inline-flex; align-items: center; gap: .45rem; border-radius: 999px; padding: .4rem .8rem; }
+  .card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 0 rgb(43 32 26 / .04), 0 8px 24px -14px rgb(43 32 26 / .18); border: 1px solid rgb(43 32 26 / .06); }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--color-sage); }
+  .h2 { margin-top: .6rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4.5vw, 2.75rem); line-height: 1.08; letter-spacing: -.01em; }
+  .iconbox { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: .9rem; background: rgb(180 82 31 / .1); color: var(--color-terra); }
+  .tick { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--color-leaf); color: var(--color-cream); margin-top: .1rem; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Indian veg / non-veg marks: square with a dot (veg) or triangle (non-veg) */
+  .diet { position: relative; display: inline-block; flex: none; width: 14px; height: 14px; border: 1.6px solid; border-radius: 3px; background: #fff; }
+  .diet::after { content: ""; position: absolute; inset: 0; margin: auto; }
+  .diet-v { border-color: var(--color-veg); }
+  .diet-v::after { width: 6px; height: 6px; border-radius: 999px; background: var(--color-veg); }
+
+  /* Gallery */
+  .gal { position: relative; overflow: hidden; border-radius: 1rem; background: var(--color-sand); cursor: zoom-in; }
+  .gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .gal:hover img { transform: scale(1.04); }
+  .lightbox { margin: auto; max-width: min(92vw, 900px); background: transparent; padding: 3.5rem 0 1rem; overflow: visible; }
+  .lightbox::backdrop { background: rgb(25 18 14 / .88); }
+  .lightbox img { max-height: 78vh; width: auto; margin-inline: auto; border-radius: 1rem; }
+
+  /* Form */
+  .field { display: grid; gap: .4rem; min-width: 0; }
+  .field > span { font-size: 14px; font-weight: 700; }
+  .field input:not([type=radio]), .field select, .field textarea {
+    width: 100%; border-radius: .9rem; background: var(--color-cream); border: 1.5px solid rgb(43 32 26 / .12);
+    padding: .75rem .9rem; font-size: 16px; transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--color-terra); box-shadow: 0 0 0 4px rgb(180 82 31 / .12); background: #fff; }
+  .field em { display: none; font-style: normal; font-size: 13px; color: var(--color-signred); font-weight: 600; }
+  .field.invalid em { display: block; }
+  .field.invalid input, .field.invalid select { border-color: var(--color-signred); }
+  .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  @media (min-width: 640px) { .seg { grid-template-columns: repeat(4, 1fr); } }
+  .seg label { cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg b { display: block; text-align: center; font-size: 14px; font-weight: 600; padding: .7rem .5rem; border-radius: .9rem; border: 1.5px solid rgb(43 32 26 / .12); background: var(--color-cream); transition: all .15s; }
+  .seg input:checked + b { background: var(--color-leaf); border-color: var(--color-leaf); color: var(--color-cream); }
+  .seg input:focus-visible + b { outline: 2px solid var(--color-terra); outline-offset: 2px; }
+  .stepper { display: flex; align-items: center; border-radius: .9rem; border: 1.5px solid rgb(43 32 26 / .12); background: var(--color-cream); overflow: hidden; }
+  .stepper button { display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--color-terra); }
+  .stepper button:hover { background: var(--color-sand); }
+  .field .stepper input { border: 0; text-align: center; font-weight: 700; background: transparent; padding-inline: 0; box-shadow: none; -moz-appearance: textfield; }
+  .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+  /* QR menu */
+  .tab { flex: none; height: 2.4rem; padding-inline: 1rem; border-radius: 999px; font-size: 14px; font-weight: 700; color: rgb(43 32 26 / .7); background: #fff; box-shadow: inset 0 0 0 1px rgb(43 32 26 / .1); transition: all .15s; }
+  .tab[aria-pressed=true] { background: var(--color-ink); color: var(--color-cream); box-shadow: none; }
+  .dish { display: flex; gap: .8rem; align-items: flex-start; padding: .9rem 1rem; background: #fff; border-radius: 1rem; border: 1px solid rgb(43 32 26 / .07); }
+  .dish.in-note { border-color: rgb(180 82 31 / .45); box-shadow: 0 0 0 3px rgb(180 82 31 / .08); }
+  .add { display: inline-flex; align-items: center; gap: .3rem; height: 2.1rem; padding-inline: .8rem; border-radius: .75rem; font-size: 13px; font-weight: 800; color: var(--color-terra); background: rgb(180 82 31 / .08); box-shadow: inset 0 0 0 1px rgb(180 82 31 / .25); transition: all .15s; white-space: nowrap; }
+  .add:hover { background: var(--color-terra); color: #fff; }
+  .qty { display: inline-flex; align-items: center; height: 2.1rem; border-radius: .75rem; background: var(--color-terra); color: #fff; font-weight: 800; font-size: 14px; }
+  .qty button { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; }
+  .qty span { min-width: 1.2rem; text-align: center; }
+  .sheet { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .sheet-closed { transform: translateY(105%); }
+}
+
+@layer components {
+  /* Pure-veg badge */
+  .pureveg { display: inline-flex; align-items: center; gap: .45rem; border-radius: 999px; padding: .3rem .7rem .3rem .45rem; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; background: #e8f3e6; color: var(--color-veg); box-shadow: inset 0 0 0 1px rgb(46 125 50 / .25); white-space: nowrap; }
+  /* Subtle marble texture for dark bands, echoing the pillars and walls */
+  .marble { background-color: var(--color-ink); background-image: radial-gradient(120% 80% at 10% 0%, rgb(227 167 47 / .16), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgb(176 122 67 / .2), transparent 60%); }
+}

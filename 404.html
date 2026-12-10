@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ram Krishna Restaurant</title>
+  <script>
+    // Any unknown URL (e.g. /menu or /menu/ from an old QR code) goes to the right page.
+    (function () {
+      var seg = location.pathname.split("/").filter(Boolean);
+      var base = /\.github\.io$/.test(location.hostname) && seg.length ? "/" + seg[0] + "/" : "/";
+      var wantsMenu = /menu/i.test(location.pathname);
+      location.replace(base + (wantsMenu ? "menu.html" : "") + location.hash);
+    })();
+  </script>
+</head>
+<body style="font-family:system-ui;padding:3rem 1rem;text-align:center;background:#fdf8ee;color:#2b201a">
+  <p>Taking you to <a href="/">Ram Krishna Restaurant</a>…</p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "ram-krishna-matheran",
+  "private": true,
+  "description": "Concept site + QR menu for Ram Krishna Restaurant, Matheran. Static: open index.html or serve the folder.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/site.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/site.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
